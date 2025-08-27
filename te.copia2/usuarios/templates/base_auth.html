@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Acceso - Ranchón Punta Cana{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="{% static 'styles-registro.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="beach-background">
+        <div class="restaurant-overlay"></div>
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+    
+    <div class="auth-container animate__animated animate__fadeIn">
+        <div class="auth-card">
+            <div class="auth-header" style="color: white; text-align: center;">
+                <h1 style="color: white; margin-bottom: 10px; font-size: 2em;">Bienvenido a <span style="font-weight: bold;">Ranchón Punta Cana</span></h1>
+            </div>
+            
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+    {% block extra_js %}
+    <script>
+        // Efecto de olas en el fondo
+        document.addEventListener('DOMContentLoaded', function() {
+            const waves = document.querySelectorAll('.wave');
+            waves.forEach((wave, index) => {
+                wave.style.animation = `wave ${15 + index * 5}s linear infinite`;
+            });
+        });
+    </script>
+    {% endblock %}
+</body>
+</html>

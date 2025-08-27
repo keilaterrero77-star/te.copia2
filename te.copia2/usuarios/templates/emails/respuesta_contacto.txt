@@ -1,0 +1,25 @@
+Restaurante Punta Cana - Respuesta a su {{ tipo_mensaje }}
+{% if not solo_texto %}={% for i in "1234567890" %}={% endfor %}{% endif %}
+
+Estimado/a {{ nombre }},
+
+Hemos recibido su {{ tipo_mensaje }} y nos complace responderle:
+
+{{ respuesta }}
+
+{% if mensaje_original %}
+--- Su mensaje original ({{ fecha_original|date:"d/m/Y H:i" }}) ---
+{{ mensaje_original }}
+----------------------------------------
+{% endif %}
+
+Si tiene alguna otra pregunta o necesita asistencia adicional, no dude en responder a este correo.
+
+¡Esperamos verle pronto en Restaurante Punta Cana!
+
+Atentamente,
+El equipo de Restaurante Punta Cana
+
+---
+Este es un mensaje automático, por favor no responda directamente a este correo.
+Si necesita contactarnos, escríbanos a: {{ soporte_email }}

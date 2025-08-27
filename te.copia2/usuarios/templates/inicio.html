@@ -1,0 +1,2199 @@
+{% extends 'base.html' %}
+{% block title %}Restaurante Punta Cana{% endblock %}
+{% block extra_css %}
+    <style>
+        /* Estilos específicos para el header en la página de inicio */
+        header {
+            background: transparent !important;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+        /* Estilos para los enlaces del menú */
+        nav a {
+            color: white !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffd700 !important;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        /* Ajuste para el contenido principal */
+        main {
+            margin-top: 0;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <section id="inicio" class="hero" style="
+        background: url('../../fotos/pagina_inicio.jpg') no-repeat center center fixed;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin: 0;
+    ">
+        <h1 style="
+            margin: 0;
+            padding: 0;
+            font-size: 2.5rem;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            font-weight: 400;
+            letter-spacing: normal;
+            text-transform: none;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            position: absolute;
+            top: 150px;
+            left: 0;
+            width: 100%;
+        ">Bienvenidos a</h1>
+        <a href="#servicios" class="cta-btn">Ver nuestra carta</a>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar si los elementos existen antes de manipularlos
+            const header = document.querySelector('header');
+            const inicioSection = document.getElementById('inicio');
+            const sobreSection = document.getElementById('sobre');
+            
+            // Solo proceder si todos los elementos existen
+            if (header && inicioSection && sobreSection) {
+                function updateHeaderVisibility() {
+                    try {
+                        const inicioRect = inicioSection.getBoundingClientRect();
+                        
+                        // Si el usuario ha hecho scroll más allá de la sección de inicio
+                        if (window.scrollY > inicioRect.height) {
+                            header.style.display = 'none';
+                        } else {
+                            header.style.display = 'flex';
+                        }
+                    } catch (error) {
+                        console.error('Error en updateHeaderVisibility:', error);
+                    }
+                }
+                
+                // Verificar la visibilidad al cargar la página
+                updateHeaderVisibility();
+                
+                // Verificar la visibilidad al hacer scroll
+                window.addEventListener('scroll', updateHeaderVisibility);
+            } else if (header || inicioSection) {
+                // Solo mostrar advertencia si faltan elementos críticos
+                const elements = [
+                    {name: 'header', element: header},
+                    {name: 'sección de inicio', element: inicioSection}
+                ].filter(item => !item.element);
+                
+                if (elements.length > 0) {
+                    console.log('La función de visibilidad del encabezado no está disponible porque faltan: ' + 
+                               elements.map(e => e.name).join(', '));
+                }
+            }
+        });
+    </script>
+
+    <section id="sobre" class="sobre">
+        <h2>Sobre Nosotros</h2>
+        <div class="sobre-contenido">
+            <p class="destacado">Bienvenidos a La Finca Agroturística Sigua de Maraví y Ranchón Punta Cana: Un Encuentro de Naturaleza, Tradición y Sabor en el Corazón de Baracoa.</p>
+            
+            <p>Enclavados en un paraíso donde la exuberancia del verde de la finca se mezcla con el azul infinito del mar y la magia de Playa Rufina, La Finca Sigua de Maraví y su emblemático Ranchón Punta Cana te invitan a descubrir una experiencia agroturística auténtica, armónica y llena de vida.</p>
+            
+            <p>Aquí, la naturaleza es el escenario perfecto para vivir momentos de tranquilidad, alegría y conexión verdadera con la cultura cubana. Desde el primer paso, sentirás la calidez y dedicación de un equipo comprometido, que cada día trabaja con pasión para ofrecerte lo mejor.</p>
+            
+            <p>Nuestra gastronomía, liderada por un chef que supera sus propios límites, te deleitará con sabores legendarios, preparados con amor y tradición.</p>
+            
+            <p>En este rincón especial, cada detalle está pensado para encender sonrisas: música vibrante, refrescantes bebidas, juegos y rifas que animan la fiesta bajo un cielo estrellado, haciendo de cada visita una celebración para el alma y el paladar.</p>
+            
+            <p>La Finca Sigua y Ranchón Punta Cana no son solo un destino, sino una experiencia que te invita a volver, a enamorarte y a llevar contigo la esencia y el encanto de Baracoa.</p>
+            
+            <p class="destacado">¡Ven y forma parte de esta historia inolvidable, donde naturaleza, sabor y tradición se funden en perfecta armonía!</p>
+        </div>
+    </section>
+
+    <section id="servicios" class="servicios">
+        <h2 class="section-title">Gastronomía</h2>
+        
+        <!-- Pescados y Mariscos -->
+        <div class="categoria-platillos">
+            <div class="categoria-header">
+                <h3>Pescados y Mariscos</h3>
+                <p class="categoria-desc">Frescura y sabor en cada plato, directo del mar a tu mesa.</p>
+            </div>
+            <div class="galeria-container">
+                <button class="scroll-btn left">&#10094;</button>
+                <div class="galeria-platillos">
+                    {% for platillo in pescados_mariscos %}
+                        <div class="platillo-card">
+                            <div class="platillo-img-container">
+                                <img src="{{ platillo.imagen.url }}" alt="{{ platillo.nombre }}" class="platillo-img">
+                            </div>
+                            <div class="platillo-info">
+                                <h4>{{ platillo.nombre }}</h4>
+                                <p>{{ platillo.descripcion }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="no-platillos">Próximamente más opciones de pescados y mariscos</p>
+                    {% endfor %}
+                </div>
+                <button class="scroll-btn right">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Cócteles y Bebidas -->
+        <div class="categoria-platillos">
+            <div class="categoria-header">
+                <h3>Cócteles y Bebidas</h3>
+                <p class="categoria-desc">Variedad de cócteles tropicales y bebidas refrescantes.</p>
+            </div>
+            <div class="galeria-container">
+                <button class="scroll-btn left">&#10094;</button>
+                <div class="galeria-platillos">
+                    {% for platillo in bebidas_cocteles %}
+                        <div class="platillo-card">
+                            <div class="platillo-img-container">
+                                <img src="{{ platillo.imagen.url }}" alt="{{ platillo.nombre }}" class="platillo-img">
+                            </div>
+                            <div class="platillo-info">
+                                <h4>{{ platillo.nombre }}</h4>
+                                <p>{{ platillo.descripcion }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="no-platillos">Próximamente más opciones de cócteles y bebidas</p>
+                    {% endfor %}
+                </div>
+                <button class="scroll-btn right">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Especialidades de la Casa -->
+        <div class="categoria-platillos">
+            <div class="categoria-header">
+                <h3>Especialidades de la Casa</h3>
+                <p class="categoria-desc">Recetas únicas y tradicionales preparadas con amor.</p>
+            </div>
+            <div class="galeria-container">
+                <button class="scroll-btn left">&#10094;</button>
+                <div class="galeria-platillos">
+                    {% for platillo in especialidades %}
+                        <div class="platillo-card">
+                            <div class="platillo-img-container">
+                                <img src="{{ platillo.imagen.url }}" alt="{{ platillo.nombre }}" class="platillo-img">
+                            </div>
+                            <div class="platillo-info">
+                                <h4>{{ platillo.nombre }}</h4>
+                                <p>{{ platillo.descripcion }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="no-platillos">Próximamente más especialidades de la casa</p>
+                    {% endfor %}
+                </div>
+                <button class="scroll-btn right">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Otros -->
+        <div class="categoria-platillos">
+            <div class="categoria-header">
+                <h3>Otros</h3>
+                <p class="categoria-desc">Otras delicias que no te puedes perder en tu visita.</p>
+            </div>
+            <div class="galeria-container">
+                <button class="scroll-btn left">&#10094;</button>
+                <div class="galeria-platillos">
+                    {% for platillo in otros %}
+                        <div class="platillo-card">
+                            <div class="platillo-img-container">
+                                <img src="{{ platillo.imagen.url }}" alt="{{ platillo.nombre }}" class="platillo-img">
+                            </div>
+                            <div class="platillo-info">
+                                <h4>{{ platillo.nombre }}</h4>
+                                <p>{{ platillo.descripcion }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="no-platillos">Próximamente más opciones disponibles</p>
+                    {% endfor %}
+                </div>
+                <button class="scroll-btn right">&#10095;</button>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section id="actividades" class="actividades">
+        <div class="actividades-contenedor">
+            <div class="actividades-info">
+                <h2>Actividades</h2>
+                <ul>
+                    <li><i class="fas fa-swimming-pool"></i> Área de piscina</li>
+                    <li><i class="fas fa-umbrella-beach"></i> Zona de baño</li>
+                    <li><i class="fas fa-bullseye"></i> Área de tiro deportivo</li>
+                    <li><i class="fas fa-gamepad"></i> Área de juegos</li>
+                    <li><i class="fas fa-sun"></i> Alquiler de tumbonas</li>
+                </ul>
+            </div>
+            
+            <div class="galeria-actividades">
+                <div class="galeria-principal">
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im1.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Zona de baño</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im2.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Área de juegos</div>
+                    </div>
+                    <div class="foto-actividad expandir-galeria" id="btn-expandir">
+                        <span>+</span>
+                        <div class="overlay">Ver más</div>
+                    </div>
+                </div>
+                
+                <div class="galeria-expandida" id="galeria-expandida">
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im3.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Área de piscina</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im4.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Área de tiro deportivo</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im5.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Restaurante</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im6.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Área libre</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im7.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Baños</div>
+                    </div>
+                    <div class="foto-actividad" style="background-image: url('../../fotos/im8.jpg'); background-size: cover; background-position: center;">
+                        <div class="overlay">Parrillada</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto y Redes Sociales -->
+    <section id="contacto" class="contacto">
+        <div class="contacto-container">
+            <div class="formulario-completo">
+                <div class="form-header">
+                    <h2>Contáctanos</h2>
+                    <p class="subtitulo">¿En qué podemos ayudarte hoy?</p>
+                </div>
+                
+                <form id="formulario-contacto" method="POST" action="{% url 'enviar_mensaje' %}" class="formulario">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="nombre" name="nombre" placeholder=" " required>
+                            <label for="nombre"><i class="fas fa-user"></i> Nombre</label>
+                            <div class="form-underline"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder=" " required>
+                            <label for="email"><i class="fas fa-envelope"></i> Correo</label>
+                            <div class="form-underline"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="select-wrapper">
+                            <select id="asunto" name="asunto" required>
+                                <option value="" disabled selected></option>
+                                <option value="reserva">Reserva de Mesa</option>
+                                <option value="consulta">Consulta General</option>
+                                <option value="sugerencia">Sugerencia</option>
+                                <option value="trabajo">Solicitud de Trabajo</option>
+                                <option value="evento">Organización de Eventos</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                            <label for="asunto"><i class="fas fa-tag"></i> Asunto</label>
+                            <div class="form-underline"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder=" " required></textarea>
+                        <label for="mensaje"><i class="fas fa-comment-alt"></i> Tu Mensaje</label>
+                        <div class="form-underline"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-enviar">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                        <div class="form-note">
+                            <i class="fas fa-info-circle"></i> Te responderemos a la brevedad posible
+                        </div>
+                    </div>
+                </form>
+
+                <div class="footer-contacto">
+                    <div class="redes-sociales">
+                        <a href="https://wa.me/5356945956" target="_blank" class="red-social" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/punta_cana2025?igsh=MW05cnk4MG11YTR-yaA%3D%3D&utm_source=qr" target="_blank" class="red-social" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61576948602015" target="_blank" class="red-social" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="info-contacto">
+                        <p><i class="fas fa-phone"></i> +53 56945956</p>
+                        <p>
+                            <a href="https://www.google.com/maps?q=20.4260556,-74.5515" target="_blank" style="color: inherit; text-decoration: none;">
+                                <i class="fas fa-map-marker-alt"></i> Mesa Abajo de Maraví - Carretera Baracoa - Moa - 20°25'33.8"N 74°33'05.4"W
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Iconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Estilos para el formulario de contacto */
+        .contacto {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contacto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('../../fotos/contact-bg.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .contacto-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .formulario-completo {
+            padding: 40px;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .form-header h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitulo {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        
+        .formulario {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            position: relative;
+            flex: 1;
+            margin-bottom: 25px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 0 10px 0;
+            font-size: 16px;
+            border: none;
+            border-bottom: 2px solid #e1e5ee;
+            background: transparent;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group textarea {
+            resize: none;
+            min-height: 100px;
+        }
+        
+        .form-group label {
+            position: absolute;
+            left: 0;
+            top: 15px;
+            color: #95a5a6;
+            font-size: 16px;
+            font-weight: 400;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group label i {
+            width: 20px;
+            text-align: center;
+            color: #3498db;
+        }
+        
+        .form-underline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background-color: #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus ~ .form-underline,
+        .form-group textarea:focus ~ .form-underline,
+        .form-group select:focus ~ .form-underline {
+            width: 100%;
+        }
+        
+        .form-group input:focus ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label,
+        .form-group select:focus ~ label,
+        .form-group select:valid ~ label {
+            top: -15px;
+            font-size: 12px;
+            color: #3498db;
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            padding-right: 30px;
+        }
+        
+        .form-actions {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .btn-enviar {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-enviar:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .form-note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #7f8c8d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .form-note i {
+            color: #3498db;
+        }
+        
+        /* Estilos para la sección de actividades */
+        .actividades {
+            padding: 80px 20px;
+            background-color: #f5f0e6;
+            background-image: linear-gradient(rgba(245, 240, 230, 0.9), rgba(245, 240, 230, 0.9)),
+                            url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h100v100H0z" fill="%23e8d9b5" fill-opacity="0.3"/></svg>');
+            background-size: 200px 200px;
+            position: relative;
+        }
+        
+        .actividades-contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .actividades-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .actividades h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .actividades h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .actividades ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .actividades li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .actividades li i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: #e74c3c;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Galería de actividades */
+        .galeria-actividades {
+            flex: 1;
+            min-width: 300px;
+            max-width: 100%;
+        }
+        
+        .galeria-principal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .foto-actividad {
+            position: relative;
+            padding-bottom: 100%; /* Cuadradas */
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .foto-actividad:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .foto-actividad .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px 10px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .foto-actividad:hover .overlay {
+            opacity: 1;
+        }
+        
+        .expandir-galeria {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f1f1;
+            font-size: 3rem;
+            color: #e74c3c;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+        
+        .expandir-galeria:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .expandir-galeria .overlay {
+            opacity: 0;
+        }
+        
+        .expandir-galeria:hover .overlay {
+            opacity: 1;
+        }
+        
+        .galeria-expandida {
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .galeria-expandida.mostrar {
+            display: grid;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .actividades-contenedor {
+                flex-direction: column;
+            }
+            
+            .galeria-principal, 
+            .galeria-expandida {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .galeria-expandida.mostrar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .galeria-principal,
+            .galeria-expandida.mostrar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Estilos para la galería moderna */
+        .galeria-moderna {
+            padding: 80px 20px;
+            background-color: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .encabezado-galeria {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 15px;
+        }
+        
+        .encabezado-galeria h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .encabezado-galeria h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .subtitulo-galeria {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .filtros-galeria {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filtro-btn {
+            padding: 8px 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .filtro-btn:hover, .filtro-btn.active {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+        
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            grid-gap: 20px;
+            padding: 0 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .item-galeria {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .item-galeria:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .item-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .item-galeria:hover img {
+            transform: scale(1.05);
+        }
+        
+        .info-galeria {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .item-galeria:hover .info-galeria {
+            transform: translateY(0);
+        }
+        
+        .info-galeria h3 {
+            margin: 0 0 5px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .info-galeria p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Tamaños especiales para las imágenes */
+        .item-galeria.grande {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+        
+        .item-galeria.alta {
+            grid-row: span 2;
+        }
+        
+        .item-galeria.ancha {
+            grid-column: span 2;
+        }
+        
+        /* Estilos para el lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.mostrar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+        
+        .contenedor-lightbox {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .imagen-lightbox {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+        
+        .texto-lightbox {
+            padding: 20px;
+            text-align: center;
+            background: #fff;
+        }
+        
+        .titulo-lightbox {
+            margin: 0 0 10px;
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+        
+        .descripcion-lightbox {
+            margin: 0;
+            color: #7f8c8d;
+        }
+        
+        .cerrar-lightbox {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s;
+        }
+        
+        .cerrar-lightbox:hover {
+            color: #e74c3c;
+        }
+        
+        .anterior, .siguiente {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.3);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .anterior {
+            left: 20px;
+        }
+        
+        .siguiente {
+            right: 20px;
+        }
+        
+        .anterior:hover, .siguiente:hover {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .item-galeria.grande,
+            .item-galeria.ancha {
+                grid-column: span 1;
+            }
+            
+            .grid-galeria {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-galeria {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 300px;
+            }
+            
+            .item-galeria.alta {
+                grid-row: span 1;
+            }
+            
+            .filtros-galeria {
+                gap: 5px;
+            }
+            
+            .filtro-btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Estilos para la galería */
+        .galeria {
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        
+        .subtitulo-galeria {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .contenedor-galeria {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .fila-galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+        
+        .item-galeria {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .item-galeria:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .item-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .item-galeria:hover img {
+            transform: scale(1.05);
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .item-galeria:hover .overlay {
+            opacity: 1;
+        }
+        
+        .ver-mas {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .item-galeria:hover .ver-mas {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Estilos para el modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.mostrar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+        
+        .contenido-modal {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            text-align: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        #imagen-modal {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+        }
+        
+        .cerrar-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: #333;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .cerrar-modal:hover {
+            color: #f00;
+        }
+        
+        .controles-galeria {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .boton-galeria {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .boton-galeria:hover {
+            background: #45a049;
+        }
+        
+        #contador {
+            font-weight: bold;
+            min-width: 80px;
+            display: inline-block;
+        }
+        
+        #descripcion-imagen {
+            margin-top: 10px;
+            color: #333;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .item-galeria {
+                max-width: 100%;
+                height: 200px;
+            }
+            
+            .fila-galeria {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Estilos para la sección de contacto - Rediseño Compacto */
+        .contacto {
+            padding: 20px 0 30px;
+            background-color: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contacto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://img.icons8.com/color/480/beach-umbrella.png') no-repeat;
+            background-size: 20%;
+            background-position: 90% 80%;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .contacto-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .formulario-completo {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px 25px 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .form-header h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-header .subtitulo {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+        
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 0;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+            background: transparent;
+            transition: all 0.2s ease;
+            color: #2c3e50;
+        }
+        
+        .form-group textarea {
+            min-height: 60px;
+            resize: vertical;
+            line-height: 1.3;
+            padding-top: 4px !important;
+        }
+        
+        .form-group label {
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #95a5a6;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group select:focus + label,
+        .form-group select:valid + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .btn-enviar {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 8px 0 0 !important;
+            transition: all 0.2s ease;
+            width: 100%;
+            max-width: 180px;
+        }
+        
+        .btn-enviar:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+        
+        .footer-contacto {
+            text-align: center;
+            padding: 20px 0;
+            background: white !important;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+            color: #333 !important;
+        }
+        
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .red-social {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .red-social:nth-child(1) { background: #25D366; } /* WhatsApp */
+        .red-social:nth-child(2) { background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); } /* Instagram */
+        .red-social:nth-child(3) { background: #1877F2; } /* Facebook */
+        
+        .red-social:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .info-contacto {
+            color: #333 !important;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        
+        .info-contacto i {
+            margin-right: 5px;
+            color: #2c3e50;
+        }
+        
+        .info-contacto p {
+            margin: 5px 0;
+            color: #333 !important;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-bottom-color: transparent;
+        }
+        
+        .form-group input:focus ~ .linea,
+        .form-group select:focus ~ .linea,
+        .form-group textarea:focus ~ .linea {
+            width: 100%;
+        }
+        
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group select:focus + label,
+        .form-group select:valid + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -15px;
+            font-size: 0.8rem;
+            color: #e74c3c;
+        }
+        
+        .btn-enviar {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 200px;
+            margin: 20px auto 0;
+        }
+        
+        .btn-enviar:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Estilos para las redes sociales */
+        .redes-sociales {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .redes-sociales h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .redes-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .red-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .red-social.whatsapp i {
+            background: #25D366;
+            color: white;
+        }
+        
+        .red-social.instagram i {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+        }
+        
+        .red-social.facebook i {
+            background: #1877F2;
+            color: white;
+        }
+        
+        .red-social:hover {
+            transform: translateY(-5px);
+        }
+        
+        .red-social span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        /* Información de contacto */
+        .info-contacto {
+            margin-top: 1.8rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+        
+        .info-item i {
+            font-size: 1.1rem;
+            color: #00796b;
+            margin-right: 1rem;
+            margin-top: 0.3rem;
+        }
+        
+        .info-item h4 {
+            margin: 0 0 0.2rem 0;
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        .info-item p {
+            margin: 0;
+            color: #546e7a;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contacto-container {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem;
+            }
+            
+            .formulario-container, .redes-sociales {
+                padding: 1.5rem;
+            }
+            
+            .redes-container {
+                gap: 1rem;
+            }
+            
+            .red-social {
+                width: 70px;
+            }
+            
+            .red-social i {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contacto {
+                padding: 2rem 0;
+            }
+            
+            .contacto h2 {
+                font-size: 1.6rem;
+            }
+            
+            .subtitulo {
+                font-size: 1rem;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.8rem 0.8rem 0.8rem 2.8rem;
+            }
+            
+            .icono {
+                left: 0.8rem;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .info-item i {
+                margin-bottom: 0.5rem;
+            }
+        }
+        /* Estilos para mensajes de éxito y error */
+        .mensaje-exito, .mensaje-error {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .mensaje-exito {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .mensaje-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .mensaje-exito i {
+            color: #2e7d32;
+            font-size: 1.2rem;
+        }
+        
+        .mensaje-error i {
+            color: #c62828;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Estilo para el botón cuando está deshabilitado */
+        .btn-enviar:disabled {
+            background: #cccccc !important;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Código para la galería de actividades
+        const btnExpandir = document.getElementById('btn-expandir');
+        const galeriaExpandida = document.getElementById('galeria-expandida');
+        
+        if (btnExpandir && galeriaExpandida) {
+            btnExpandir.addEventListener('click', function(e) {
+                e.preventDefault();
+                galeriaExpandida.classList.toggle('mostrar');
+                
+                // Cambiar el ícono y texto del botón
+                const span = this.querySelector('span');
+                const overlay = this.querySelector('.overlay');
+                
+                if (galeriaExpandida.classList.contains('mostrar')) {
+                    span.textContent = '−';
+                    overlay.textContent = 'Ver menos';
+                    // Desplazarse suavemente a la galería expandida
+                    galeriaExpandida.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    span.textContent = '+';
+                    overlay.textContent = 'Ver más';
+                }
+            });
+        }
+        // Código para la galería moderna
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.querySelector('.imagen-lightbox');
+        const lightboxTitulo = document.querySelector('.titulo-lightbox');
+        const lightboxDesc = document.querySelector('.descripcion-lightbox');
+        const botonCerrar = document.querySelector('.cerrar-lightbox');
+        const botonAnterior = document.querySelector('.anterior');
+        const botonSiguiente = document.querySelector('.siguiente');
+        const filtros = document.querySelectorAll('.filtro-btn');
+        const itemsGaleria = document.querySelectorAll('.item-galeria');
+        
+        // Datos de las imágenes con más detalles
+        const imagenes = [
+            { 
+                src: 'https://source.unsplash.com/1200x800/?gourmet,dish', 
+                miniatura: 'https://source.unsplash.com/800x600/?gourmet,dish',
+                titulo: 'Platillos Gourmet',
+                descripcion: 'Disfruta de nuestra selección de platillos gourmet preparados con ingredientes frescos y técnicas culinarias innovadoras.',
+                categoria: 'comida'
+            },
+            { 
+                src: 'https://source.unsplash.com/1200x800/?cocktail,drink', 
+                miniatura: 'https://source.unsplash.com/600x900/?cocktail,drink',
+                titulo: 'Cócteles Exclusivos',
+                descripcion: 'Nuestros mixólogos han creado una carta de cócteles únicos que combinan sabores sorprendentes.',
+                categoria: 'bebidas'
+            },
+            { 
+                src: 'https://source.unsplash.com/1200x800/?dessert,sweet', 
+                miniatura: 'https://source.unsplash.com/600x600/?dessert,sweet',
+                titulo: 'Postres Caseros',
+                descripcion: 'Termina tu comida con nuestros deliciosos postres caseros, preparados diariamente por nuestro chef repostero.',
+                categoria: 'comida'
+            },
+            { 
+                src: 'https://source.unsplash.com/1200x800/?restaurant,interior', 
+                miniatura: 'https://source.unsplash.com/600x600/?restaurant,interior',
+                titulo: 'Ambiente Único',
+                descripcion: 'Disfruta de una atmósfera acogedora y elegante en nuestro restaurante, diseñado para tu comodidad.',
+                categoria: 'ambiente'
+            },
+            { 
+                src: 'https://source.unsplash.com/2000x800/?restaurant,terrace', 
+                miniatura: 'https://source.unsplash.com/1200x600/?restaurant,terrace',
+                titulo: 'Terraza con Vistas',
+                descripcion: 'Nuestra terraza ofrece vistas espectaculares, perfectas para disfrutar de una cena romántica al atardecer.',
+                categoria: 'ambiente'
+            },
+            { 
+                src: 'https://source.unsplash.com/1200x800/?seafood,dish', 
+                miniatura: 'https://source.unsplash.com/600x600/?seafood,dish',
+                titulo: 'Mariscos Frescos',
+                descripcion: 'Los mejores mariscos seleccionados diariamente y preparados al momento para garantizar su frescura y sabor.',
+                categoria: 'comida'
+            }
+        ];
+        
+        let indiceActual = 0;
+        
+        // Función para abrir el lightbox con la imagen seleccionada
+        function abrirLightbox(indice) {
+            indiceActual = indice;
+            actualizarLightbox();
+            lightbox.classList.add('mostrar');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Función para cerrar el lightbox
+        function cerrarLightbox() {
+            lightbox.classList.remove('mostrar');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Función para actualizar el contenido del lightbox
+        function actualizarLightbox() {
+            const imagenActual = imagenes[indiceActual];
+            lightboxImg.src = imagenActual.src;
+            lightboxTitulo.textContent = imagenActual.titulo;
+            lightboxDesc.textContent = imagenActual.descripcion;
+        }
+        
+        // Navegación entre imágenes
+        function imagenAnterior() {
+            indiceActual = (indiceActual - 1 + imagenes.length) % imagenes.length;
+            actualizarLightbox();
+        }
+        
+        function imagenSiguiente() {
+            indiceActual = (indiceActual + 1) % imagenes.length;
+            actualizarLightbox();
+        }
+        
+        // Filtrado de imágenes por categoría
+        function filtrarGaleria(categoria) {
+            itemsGaleria.forEach(item => {
+                const itemCategoria = item.getAttribute('data-categoria');
+                if (categoria === 'todos' || itemCategoria === categoria) {
+                    item.style.display = 'block';
+                    // Aplicar animación de aparición
+                    item.style.animation = 'fadeIn 0.5s ease-in-out';
+                    setTimeout(() => {
+                        item.style.animation = '';
+                    }, 500);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Actualizar botones de filtro activos
+            filtros.forEach(btn => {
+                if (btn.getAttribute('data-filtro') === categoria) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+        
+        // Verificar que los elementos del lightbox existen antes de agregar event listeners
+        if (botonAnterior && botonSiguiente && lightbox) {
+            // Event listeners para los botones de navegación
+            botonAnterior.addEventListener('click', function(e) {
+                e.stopPropagation();
+                imagenAnterior();
+            });
+            
+            botonSiguiente.addEventListener('click', function(e) {
+                e.stopPropagation();
+                imagenSiguiente();
+            });
+            
+            // Cerrar lightbox al hacer clic fuera de la imagen
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    cerrarLightbox();
+                }
+            });
+            
+            // Navegación con teclado
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox || !lightbox.classList.contains('mostrar')) return;
+                
+                switch(e.key) {
+                    case 'Escape':
+                        cerrarLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        imagenAnterior();
+                        break;
+                    case 'ArrowRight':
+                        imagenSiguiente();
+                        break;
+                }
+            });
+        } else {
+            console.log('Algunos elementos del lightbox no se encontraron, se omiten los event listeners');
+        }
+        
+        // Asignar eventos a los elementos de la galería
+        itemsGaleria.forEach((item, index) => {
+            item.addEventListener('click', function() {
+                const categoria = this.getAttribute('data-categoria');
+                const indice = Array.from(document.querySelectorAll(`.item-galeria[data-categoria="${categoria}"]`)).indexOf(this);
+                const imagenesFiltradas = imagenes.filter(img => img.categoria === categoria || categoria === 'todos');
+                const indiceGlobal = imagenes.findIndex(img => img.titulo === this.querySelector('h3').textContent);
+                
+                indiceActual = indiceGlobal >= 0 ? indiceGlobal : 0;
+                abrirLightbox(indiceActual);
+            });
+        });
+        
+        // Event listeners para los filtros
+        // Verificar si hay una galería en la página
+        const galeria = document.querySelector('.galeria-moderna');
+        if (galeria) {
+            // Solo configurar filtros si hay una galería
+            if (filtros && filtros.length > 0) {
+                filtros.forEach(filtro => {
+                    if (filtro) {
+                        filtro.addEventListener('click', function() {
+                            const categoria = this.getAttribute('data-filtro');
+                            if (typeof filtrarGaleria === 'function') {
+                                filtrarGaleria(categoria);
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Configurar botón de cierre si existe
+            if (botonCerrar) {
+                botonCerrar.addEventListener('click', cerrarLightbox);
+            }
+            
+            // Inicializar la galería mostrando todas las imágenes
+            if (typeof filtrarGaleria === 'function') {
+                filtrarGaleria('todos');
+            }
+        }
+        
+        // Event listener para el botón de cerrar
+        if (botonCerrar) {
+            botonCerrar.addEventListener('click', cerrarLightbox);
+        } else {
+            console.log('No se encontró el botón de cierre del lightbox');
+        }
+        
+        // Inicializar la galería mostrando todas las imágenes
+        if (typeof filtrarGaleria === 'function') {
+            filtrarGaleria('todos');
+        }
+        
+        // Código para el formulario de contacto
+        const formulario = document.getElementById('formulario-contacto');
+        const btnEnviar = document.getElementById('btn-enviar-mensaje');
+        const mensajeExito = document.getElementById('mensaje-exito');
+        const mensajeError = document.getElementById('mensaje-error');
+        
+        if (formulario) {
+            formulario.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Ocultar mensajes previos
+                mensajeExito.style.display = 'none';
+                mensajeError.style.display = 'none';
+                
+                // Deshabilitar el botón de enviar
+                const btnText = btnEnviar.querySelector('span');
+                const originalText = btnText.textContent;
+                btnText.textContent = 'Enviando...';
+                btnEnviar.disabled = true;
+                
+                // Obtener los datos del formulario
+                const formData = new FormData(formulario);
+                
+                // Enviar la petición AJAX
+                fetch('{% url "enviar_mensaje" %}', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Mostrar mensaje de éxito
+                        mensajeExito.style.display = 'flex';
+                        // Limpiar el formulario
+                        formulario.reset();
+                        // Desplazarse al mensaje de éxito
+                        mensajeExito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        // Mostrar mensaje de error
+                        mensajeError.querySelector('span').textContent = data.message || 'Ocurrió un error al enviar el mensaje.';
+                        mensajeError.style.display = 'flex';
+                        // Desplazarse al mensaje de error
+                        mensajeError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    mensajeError.querySelector('span').textContent = 'Error de conexión. Por favor, inténtalo de nuevo más tarde.';
+                    mensajeError.style.display = 'flex';
+                    mensajeError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                })
+                .finally(() => {
+                    // Restaurar el botón
+                    btnText.textContent = originalText;
+                    btnEnviar.disabled = false;
+                });
+            });
+        }
+    });
+    </script>
+    
+    <!-- Lightbox para la galería de actividades -->
+    <div id="lightbox-actividades" class="lightbox">
+        <span class="cerrar-lightbox">&times;</span>
+        <div class="lightbox-contenido">
+            <img id="imagen-lightbox" src="" alt="Imagen ampliada">
+            <div class="lightbox-info">
+                <h3 id="titulo-lightbox"></h3>
+            </div>
+        </div>
+        <a class="anterior">&#10094;</a>
+        <a class="siguiente">&#10095;</a>
+    </div>
+    
+    <style>
+        /* Estilos para el lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .lightbox.mostrar {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-contenido {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            text-align: center;
+        }
+        
+        .lightbox-contenido img {
+            max-height: 80vh;
+            max-width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-info {
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .cerrar-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .cerrar-lightbox:hover {
+            color: #e74c3c;
+        }
+        
+        .anterior, .siguiente {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 30px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .siguiente {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+        
+        .anterior:hover, .siguiente:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        /* Estilos para las imágenes de la galería */
+        .foto-actividad {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .foto-actividad:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Obtener todas las imágenes de la galería de actividades
+        const fotosActividad = document.querySelectorAll('.foto-actividad:not(.expandir-galeria)');
+        const lightbox = document.getElementById('lightbox-actividades');
+        const imagenLightbox = document.getElementById('imagen-lightbox');
+        const tituloLightbox = document.getElementById('titulo-lightbox');
+        const cerrarLightbox = document.querySelector('.cerrar-lightbox');
+        const anteriorBtn = document.querySelector('.anterior');
+        const siguienteBtn = document.querySelector('.siguiente');
+        
+        let indiceActual = 0;
+        const imagenes = [];
+        const titulos = [];
+        
+        // Recopilar información de las imágenes
+        fotosActividad.forEach((foto, index) => {
+            const imagen = window.getComputedStyle(foto).backgroundImage;
+            const titulo = foto.querySelector('.overlay') ? foto.querySelector('.overlay').textContent : 'Imagen ' + (index + 1);
+            
+            // Extraer la URL de la imagen del estilo background-image
+            const url = imagen.replace('url("', '').replace('")', '').replace('url(', '').replace(')', '');
+            
+            imagenes.push(url);
+            titulos.push(titulo);
+            
+            // Agregar evento de clic a cada imagen
+            foto.addEventListener('click', () => {
+                abrirLightbox(index);
+            });
+        });
+        
+        // Función para abrir el lightbox
+        function abrirLightbox(index) {
+            indiceActual = index;
+            actualizarLightbox();
+            lightbox.classList.add('mostrar');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Función para cerrar el lightbox
+        function cerrarLightboxFunc() {
+            lightbox.classList.remove('mostrar');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Función para actualizar el contenido del lightbox
+        function actualizarLightbox() {
+            if (imagenes.length > 0) {
+                imagenLightbox.src = imagenes[indiceActual];
+                tituloLightbox.textContent = titulos[indiceActual];
+            }
+        }
+        
+        // Navegación entre imágenes
+        function imagenAnterior() {
+            indiceActual = (indiceActual - 1 + imagenes.length) % imagenes.length;
+            actualizarLightbox();
+        }
+        
+        function imagenSiguiente() {
+            indiceActual = (indiceActual + 1) % imagenes.length;
+            actualizarLightbox();
+        }
+        
+        // Event listeners
+        if (cerrarLightbox) {
+            cerrarLightbox.addEventListener('click', cerrarLightboxFunc);
+        }
+        
+        if (anteriorBtn) {
+            anteriorBtn.addEventListener('click', imagenAnterior);
+        }
+        
+        if (siguienteBtn) {
+            siguienteBtn.addEventListener('click', imagenSiguiente);
+        }
+        
+        // Cerrar al hacer clic fuera de la imagen
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                cerrarLightboxFunc();
+            }
+        });
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('mostrar')) return;
+            
+            switch(e.key) {
+                case 'Escape':
+                    cerrarLightboxFunc();
+                    break;
+                case 'ArrowLeft':
+                    imagenAnterior();
+                    break;
+                case 'ArrowRight':
+                    imagenSiguiente();
+                    break;
+            }
+        });
+    });
+    </script>
+{% endblock %}

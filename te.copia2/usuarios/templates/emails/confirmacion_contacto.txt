@@ -1,0 +1,25 @@
+Restaurante Punta Cana - Confirmación de {{ tipo_mensaje }}
+{% if not solo_texto %}={% for i in "1234567890" %}={% endfor %}{% endif %}
+
+Estimado/a {{ nombre }},
+
+Hemos recibido su {{ tipo_mensaje }} y le agradecemos por ponerse en contacto con nosotros. Este es un mensaje de confirmación automática.
+
+--- Detalles del mensaje ---
+Tipo: {{ tipo_mensaje }}
+Fecha: {{ fecha|date:"d/m/Y H:i" }}
+
+Su mensaje:
+{{ mensaje }}
+----------------------------
+
+Nuestro equipo revisará su {{ tipo_mensaje }} y se pondrá en contacto con usted a la brevedad posible.
+
+Si no envió este mensaje o cree que es un error, por favor contáctenos inmediatamente a {{ soporte_email }}.
+
+---
+Atentamente,
+El equipo de Restaurante Punta Cana
+
+Este es un mensaje automático, por favor no responda directamente a este correo.
+Si necesita contactarnos, escríbanos a: {{ soporte_email }}

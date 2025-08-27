@@ -1,0 +1,526 @@
+{% extends 'base_auth.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'styles-registro.css' %}">
+<style>
+    .auth-forms {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .form-container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        transition: all 0.5s ease;
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .form-container.hidden {
+        display: none;
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    
+    .auth-forms h2 {
+        color: var(--dark-color);
+        margin-bottom: 25px;
+        font-size: 1.8em;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .auth-forms h2::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--secondary-color);
+        border-radius: 3px;
+    }
+    
+    .forgot-password {
+        display: block;
+        text-align: right;
+        font-size: 0.85em;
+        margin-top: 5px;
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .forgot-password:hover {
+        color: var(--dark-color);
+        text-decoration: underline;
+    }
+    
+    /* Efecto de partículas */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+    
+    .particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        animation: floatParticle 15s infinite linear;
+    }
+    
+    @keyframes floatParticle {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-1000px) rotate(720deg);
+            opacity: 0;
+        }
+    }
+    
+    /* Efecto de cambio de formulario */
+    .form-change-enter {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    
+    .form-change-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.5s ease;
+    }
+    
+    .form-change-exit {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .form-change-exit-active {
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.5s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-forms">
+    <!-- Formulario de Registro -->
+    <div class="form-container" id="register-form">
+        <h2>Crear Cuenta</h2>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="register">
+            
+            <div class="form-group">
+                <label for="id_username">Nombre de usuario</label>
+                <input type="text" 
+                       name="username" 
+                       id="id_username" 
+                       required 
+                       placeholder="Ingresa tu nombre de usuario" 
+                       autocomplete="new-username" 
+                       autocorrect="off" 
+                       autocapitalize="off" 
+                       spellcheck="false"
+                       autocomplete="off"
+                       value=""
+                       onfocus="this.value=''"
+                       onblur="if(this.value==''){this.value=''}">
+            </div>
+            
+            <div class="form-group">
+                <label for="id_password1">Contraseña</label>
+                <input type="password" 
+                       name="password1" 
+                       id="id_password1" 
+                       required 
+                       placeholder="Crea una contraseña segura" 
+                       class="password-field" 
+                       autocomplete="new-password"
+                       autocomplete="off"
+                       value=""
+                       onfocus="this.value=''"
+                       onblur="if(this.value==''){this.value=''}">
+            </div>
+            
+            <div class="form-group password-confirm-group" style="display: none; transition: all 0.3s ease; overflow: hidden;">
+                <label for="id_password2">Confirmar Contraseña</label>
+                <input type="password" 
+                       name="password2" 
+                       id="id_password2" 
+                       required 
+                       placeholder="Vuelve a escribir tu contraseña" 
+                       autocomplete="new-password"
+                       autocomplete="off"
+                       value=""
+                       onfocus="this.value=''"
+                       onblur="if(this.value==''){this.value=''}">
+                <div class="password-match-message" style="font-size: 0.8em; margin-top: 5px; display: none;"></div>
+            </div>
+            
+            <a href="{% url 'inicio' %}" class="btn" style="display: inline-block; text-align: center; text-decoration: none;">Registrarse</a>
+        </form>
+        
+        <div class="auth-links">
+            <span>¿Ya tienes una cuenta? <a href="#" id="show-login">Iniciar Sesión</a></span>
+        </div>
+    </div>
+    
+    <!-- Formulario de Inicio de Sesión -->
+    <div class="form-container" id="login-form" style="display: none;">
+        <h2>Iniciar Sesión</h2>
+        
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="login">
+            
+            <div class="form-group">
+                <label for="id_login_username">Nombre de usuario</label>
+                <input type="text" 
+                       name="username" 
+                       id="id_login_username" 
+                       required 
+                       placeholder="Tu nombre de usuario" 
+                       autocomplete="username"
+                       autocomplete="off"
+                       autocorrect="off" 
+                       autocapitalize="off" 
+                       spellcheck="false"
+                       value=""
+                       onfocus="this.value=''"
+                       onblur="if(this.value==''){this.value=''}">
+            </div>
+            
+            <div class="form-group">
+                <label for="id_login_password">Contraseña</label>
+                <input type="password" name="password" id="id_login_password" required placeholder="Tu contraseña" autocomplete="current-password">
+                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+            
+            <button type="submit" class="btn">Iniciar Sesión</button>
+        </form>
+        
+        <div class="auth-links">
+            <span>¿No tienes una cuenta? <a href="#" id="show-register">Regístrate</a></span>
+        </div>
+    </div>
+</div>
+
+<script>
+// Función para generar un ID único para los campos
+function generateUniqueId(prefix) {
+    return prefix + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Referencias a los formularios y botones
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const showLogin = document.getElementById('show-login');
+    const showRegister = document.getElementById('show-register');
+    
+    // Función para limpiar campos y prevenir autocompletado
+    function cleanFormFields() {
+        // Limpiar campos de registro
+        const registerFields = [
+            { id: 'id_username', type: 'text' },
+            { id: 'id_password1', type: 'password' },
+            { id: 'id_password2', type: 'password' },
+            { id: 'id_login_username', type: 'text' },
+            { id: 'id_login_password', type: 'password' }
+        ];
+        
+        registerFields.forEach(field => {
+            const element = document.getElementById(field.id);
+            if (element) {
+                // Cambiar el ID para evitar coincidencias con el caché del navegador
+                const newId = generateUniqueId(field.id);
+                element.id = newId;
+                
+                // Establecer atributos para prevenir autocompletado
+                element.setAttribute('autocomplete', 'new-password');
+                element.setAttribute('autocorrect', 'off');
+                element.setAttribute('autocapitalize', 'off');
+                element.setAttribute('spellcheck', 'false');
+                element.setAttribute('autocomplete', 'off');
+                
+                // Limpiar valor y forzar a vacío
+                element.value = '';
+                element.defaultValue = '';
+                
+                // Agregar eventos para limpiar el campo si el navegador intenta rellenarlo
+                element.addEventListener('focus', function() {
+                    if (this.value) {
+                        this.value = '';
+                    }
+                });
+                
+                element.addEventListener('input', function() {
+                    if (this.getAttribute('data-original-value') !== this.value) {
+                        this.setAttribute('data-original-value', this.value);
+                    }
+                });
+                
+                // Forzar a vacío después de un breve retraso
+                setTimeout(() => {
+                    element.value = '';
+                }, 50);
+            }
+        });
+        
+        // Limpiar cualquier valor en caché del navegador
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+    
+    // Ejecutar la limpieza al cargar la página
+    cleanFormFields();
+    
+    // Volver a limpiar después de un breve retraso para capturar cualquier autocompletado retrasado
+    setTimeout(cleanFormFields, 100);
+    setTimeout(cleanFormFields, 500);
+    
+    // También limpiar cuando la ventana gane el foco
+    window.addEventListener('focus', cleanFormFields);
+    
+    // Función para limpiar todos los campos del formulario
+    const clearFormFields = () => {
+        // Limpiar todos los campos de entrada
+        const allInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+        allInputs.forEach(input => {
+            input.value = '';
+            input.autocomplete = 'off';
+            input.removeAttribute('value');
+            // Atributos adicionales para prevenir autocompletado
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('autocorrect', 'off');
+            input.setAttribute('autocapitalize', 'off');
+            input.setAttribute('spellcheck', 'false');
+        });
+        
+        // Limpiar textareas si existen
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            textarea.value = '';
+            textarea.textContent = '';
+        });
+    };
+    
+    // Función para cambiar entre formularios con animación
+    function toggleForms(showForm, hideForm) {
+        if (hideForm && showForm) {
+            hideForm.style.animation = 'fadeOut 0.3s forwards';
+            setTimeout(() => {
+                hideForm.style.display = 'none';
+                showForm.style.display = 'block';
+                showForm.style.animation = 'fadeIn 0.5s forwards';
+                // Limpiar campos después de la animación
+                setTimeout(clearFormFields, 100);
+            }, 300);
+        }
+    }
+    
+    // Configurar eventos para los botones de alternar formularios
+    if (showLogin && loginForm) {
+        showLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleForms(loginForm, registerForm);
+        });
+    }
+    
+    if (showRegister && registerForm) {
+        showRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleForms(registerForm, loginForm);
+        });
+    }
+    
+    // Limpiar campos al cargar la página
+    clearFormFields();
+    
+    // Limpiar campos al hacer clic en los enlaces de cambio de formulario
+    const authLinks = document.querySelectorAll('.auth-links a');
+    authLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            setTimeout(clearFormFields, 100);
+        });
+    });
+    
+    // Efecto de partículas
+    function createParticles() {
+        const particlesContainer = document.createElement('div');
+        particlesContainer.className = 'particles';
+        document.body.appendChild(particlesContainer);
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Tamaño aleatorio entre 2px y 6px
+            const size = Math.random() * 4 + 2;
+            
+            // Posición aleatoria en la pantalla
+            const posX = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 10 + 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}%`;
+            particle.style.bottom = `-${size}px`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            
+            // Opacidad aleatoria
+            particle.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            particlesContainer.appendChild(particle);
+        }
+    }
+    
+    // Manejar el campo de confirmación de contraseña dinámico
+    const passwordField = document.querySelector('#id_password1');
+    const passwordConfirmGroup = document.querySelector('.password-confirm-group');
+    const passwordConfirmField = document.querySelector('#id_password2');
+    const passwordMatchMessage = document.querySelector('.password-match-message');
+    
+    if (passwordField && passwordConfirmGroup && passwordConfirmField) {
+        let passwordTimeout;
+        
+        passwordField.addEventListener('input', function() {
+            clearTimeout(passwordTimeout);
+            
+            if (this.value.length > 0) {
+                // Mostrar el campo de confirmación con animación
+                passwordConfirmGroup.style.display = 'block';
+                passwordConfirmGroup.style.height = '0';
+                passwordConfirmGroup.style.opacity = '0';
+                
+                // Forzar un reflow para que funcione la animación
+                void passwordConfirmGroup.offsetHeight;
+                
+                // Animar la altura y opacidad
+                passwordConfirmGroup.style.height = passwordConfirmGroup.scrollHeight + 'px';
+                passwordConfirmGroup.style.opacity = '1';
+                
+                // Enfocar el campo de confirmación
+                passwordConfirmField.focus();
+            } else {
+                // Ocultar el campo de confirmación con animación
+                passwordConfirmGroup.style.height = '0';
+                passwordConfirmGroup.style.opacity = '0';
+                
+                // Esperar a que termine la animación para ocultar completamente
+                setTimeout(() => {
+                    passwordConfirmGroup.style.display = 'none';
+                    passwordMatchMessage.style.display = 'none';
+                }, 300);
+            }
+        });
+        
+        // Validar coincidencia de contraseñas en tiempo real
+        passwordConfirmField.addEventListener('input', function() {
+            clearTimeout(passwordTimeout);
+            
+            passwordTimeout = setTimeout(() => {
+                if (passwordField.value && this.value) {
+                    if (passwordField.value === this.value) {
+                        passwordMatchMessage.textContent = '✓ Las contraseñas coinciden';
+                        passwordMatchMessage.style.color = '#2ecc71';
+                        passwordMatchMessage.style.display = 'block';
+                    } else {
+                        passwordMatchMessage.textContent = '✗ Las contraseñas no coinciden';
+                        passwordMatchMessage.style.color = '#e74c3c';
+                        passwordMatchMessage.style.display = 'block';
+                    }
+                } else {
+                    passwordMatchMessage.style.display = 'none';
+                }
+            }, 500);
+        });
+    }
+    
+    // Limpiar campos de usuario y contraseña al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+        const usernameField = document.getElementById('id_username');
+        const passwordField = document.getElementById('id_password1');
+        const confirmPasswordField = document.getElementById('id_password2');
+        
+        if (usernameField) usernameField.value = '';
+        if (passwordField) passwordField.value = '';
+        if (confirmPasswordField) confirmPasswordField.value = '';
+    });
+    
+    // Crear partículas al cargar la página
+    createParticles();
+    
+    // Animaciones al hacer scroll
+    const authCard = document.querySelector('.auth-card');
+    
+    function checkScroll() {
+        const cardPosition = authCard.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+        
+        if (cardPosition < screenPosition) {
+            authCard.style.opacity = '1';
+            authCard.style.transform = 'translateY(0)';
+        }
+    }
+    
+    window.addEventListener('scroll', checkScroll);
+    checkScroll(); // Verificar al cargar la página
+});
+</script>
+
+<!-- Añadir animaciones CSS -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+.auth-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+</style>
+{% endblock %}

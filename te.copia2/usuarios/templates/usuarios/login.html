@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section id="login-section">
+    <h2>Iniciar Sesión</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="id_username">Nombre de usuario:</label>
+        {{ form.username }}
+
+        <label for="id_password">Contraseña:</label>
+        {{ form.password }}
+
+        <button type="submit">Iniciar Sesión</button>
+    </form>
+</section>
+{% endblock %}
